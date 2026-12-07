@@ -64,7 +64,7 @@ La mayoría de navegadores de Android usan Chromium. Brisa usa **Gecko** (GeckoV
 
 ## Novedades
 
-**1.1.5**: motor Gecko 160 con los últimos parches de seguridad de Mozilla y extensiones que se actualizan solas.
+**1.1.6**: motor Gecko 161, con los últimos parches de seguridad de Mozilla.
 
 El historial completo está en [CHANGELOG.md](CHANGELOG.md).
 

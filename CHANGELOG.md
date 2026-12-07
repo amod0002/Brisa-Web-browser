@@ -2,6 +2,9 @@
 
 Historial de versiones de Brisa, de la más reciente a la más antigua. Las descargas están en [Releases](../../releases).
 
+## 1.1.6 · Gecko 161 (issue #88)
+- **Motor** (#88): GeckoView 161.0.20261130185826, con los últimos parches de seguridad de Mozilla.
+
 ## 1.1.5 · Gecko 160 (parche), extensiones al día y pantalla que sobrevive a Android (issues #68, #70, #71, #74, #83, gracias @perritys)
 - **Motor** (#83): GeckoView 160.0.20261116130455, con los últimos parches de seguridad de Mozilla.
 - **Extensiones que se actualizan** (#68): Brisa busca versiones nuevas una vez al día (uBlock incluido) y hay un botón «Buscar actualizaciones» en la pantalla de extensiones. Si una versión nueva pide más permisos, se pregunta en vez de quedarse sin actualizar.

@@ -359,3 +359,12 @@ Repasar antes de pasar una versión de `dev` a `main` y etiquetarla. Marca con [
 - [ ] Opciones de desarrollador → «No mantener actividades»: abrir un enlace desde otra app, ir a Inicio y volver varias veces → solo una pestaña con ese enlace.
 - [ ] Una privada abierta y una radio sonando en otra pestaña; cambiar el tamaño de letra del sistema: la privada sigue y no hay audio duplicado.
 - [ ] 5 pestañas viendo la 2.ª, «Reiniciar Brisa»: vuelve a la 2.ª. Quitar Brisa de Recientes con audio sonando: se para.
+
+## 37. Repaso rápido 1.1.6 · Gecko 161.0.20261130185826
+- [ ] Instalar encima de la 1.1.5: se conservan pestañas, marcadores, historial y contraseñas.
+- [ ] uBlock Origin sigue activo (sin anuncios en una web con publicidad).
+- [ ] YouTube: un vídeo se reproduce y se puede poner a pantalla completa.
+- [ ] Google Maps carga, se mueve y pide/usa la ubicación.
+- [ ] Login de un servicio del homelab (p. ej. Proxmox): rellena y entra.
+- [ ] Una descarga termina y se abre desde la lista.
+- [ ] Modo lectura en un artículo de noticias.
