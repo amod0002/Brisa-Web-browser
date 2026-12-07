@@ -368,3 +368,12 @@ Repasar antes de pasar una versión de `dev` a `main` y etiquetarla. Marca con [
 - [ ] Login de un servicio del homelab (p. ej. Proxmox): rellena y entra.
 - [ ] Una descarga termina y se abre desde la lista.
 - [ ] Modo lectura en un artículo de noticias.
+
+## 38. Novedades 1.1.7 · páginas de error y https en el homelab
+- [ ] Escribir `10.0.0.2:8006` (Proxmox) sin `https://`: pasa sola a `https://10.0.0.2:8006` y sale «Certificado no verificado en tu red» con texto, servidor y «Avanzado» abierto (emisor, caducidad y huella).
+- [ ] «Aceptar el riesgo y continuar»: entra en Proxmox. Cerrar y volver a abrir Brisa y entrar otra vez: ya no pregunta.
+- [ ] «Atrás» desde Proxmox no vuelve a una página de error de la versión http.
+- [ ] Un servicio del homelab que sí va por http (p. ej. `192.168.1.60:8888`) sigue abriendo por http.
+- [ ] Una dirección que no existe (`noexiste.lan`) y un servicio apagado: página con título y explicación; «Reintentar» vuelve a intentar la web.
+- [ ] Una pestaña que ya estaba en una página de error, tras cerrar y reabrir Brisa: se ve con texto, no vacía.
+- [ ] Con «Solo HTTPS» en «Siempre», una web de internet solo http: sale la ventana «no tiene conexión segura» y la página de detrás tiene texto.

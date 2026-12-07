@@ -2,6 +2,10 @@
 
 Historial de versiones de Brisa, de la más reciente a la más antigua. Las descargas están en [Releases](../../releases).
 
+## 1.1.7 · páginas de error con texto y Proxmox sin https
+- **Páginas de error** (#61): salían vacías, solo con el icono y los botones, porque leían sus datos de la dirección de la web que había fallado en vez de la suya. Ahora se ven el título, la explicación y el servidor, y en los certificados propios del homelab vuelve a salir «Avanzado» con la huella y «Aceptar el riesgo y continuar».
+- **Servicios del homelab que solo van por https**: al escribir `10.0.0.2:8006` (Proxmox) o un NAS sin `https://`, Brisa lo abría por http y el servidor cortaba. Si una dirección de la red local por http corta así la conexión, Brisa prueba sola la misma con https.
+
 ## 1.1.6 · Gecko 161 (issue #88)
 - **Motor** (#88): GeckoView 161.0.20261130185826, con los últimos parches de seguridad de Mozilla.
 
