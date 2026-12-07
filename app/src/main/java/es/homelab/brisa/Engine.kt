@@ -357,6 +357,13 @@ class Tab(context: Context, val private: Boolean, startUrl: String?, restore: St
                 val page = GeckoResult.fromValue(ErrorPages.url(uri, e, private))
                 // Para la barra: un certificado roto se marca «No seguro»; un fallo de red, sin icono
                 uri?.let { errHost = History.hostOf(it).lowercase(); errKind = ErrorPages.info(e.code, "", false).kind }
+                // Proxmox y compañía por http en la red local: se prueba https, sustituyendo la entrada del historial
+                ErrorPages.httpsFallback(uri, e.code)?.let { https ->
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        if (s.isOpen) s.load(GeckoSession.Loader().uri(https).flags(GeckoSession.LOAD_FLAGS_REPLACE_HISTORY))
+                    }
+                    return page
+                }
                 if (e.code != org.mozilla.geckoview.WebRequestError.ERROR_HTTPS_ONLY || uri == null) return page
                 val host = History.hostOf(uri)
                 (tabHost as? PromptHost)?.show { close ->

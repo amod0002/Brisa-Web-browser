@@ -64,7 +64,7 @@ La mayoría de navegadores de Android usan Chromium. Brisa usa **Gecko** (GeckoV
 
 ## Novedades
 
-**1.1.6**: motor Gecko 161, con los últimos parches de seguridad de Mozilla.
+**1.1.7**: las páginas de error vuelven a explicar qué pasa, y Proxmox y otros servicios del homelab que solo van por https se abren sin escribir `https://`.
 
 El historial completo está en [CHANGELOG.md](CHANGELOG.md).
 

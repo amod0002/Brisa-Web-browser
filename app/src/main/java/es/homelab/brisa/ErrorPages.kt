@@ -67,6 +67,20 @@ object ErrorPages {
         else -> Info("red", "No se ha podido abrir la página", "Ha habido un problema al cargarla.")
     }
 
+    /**
+     * Servicios del homelab que solo hablan https en su puerto (Proxmox en :8006, muchos NAS): escrito sin
+     * esquema, Brisa los abre por http y el servidor corta. Si una dirección local por http falla así, se
+     * prueba una vez la misma con https (si su certificado es propio, sale la página de certificado).
+     */
+    fun httpsFallback(uri: String?, code: Int): String? {
+        if (uri == null || !uri.startsWith("http://", ignoreCase = true)) return null
+        if (code !in HTTPS_FALLBACK_ERRORS) return null
+        if (!Privacy.isLocal(History.hostOf(uri.substring(7)))) return null
+        return "https://" + uri.substring(7)
+    }
+    private val HTTPS_FALLBACK_ERRORS = setOf(WebRequestError.ERROR_NET_RESET, WebRequestError.ERROR_NET_INTERRUPT,
+        WebRequestError.ERROR_CORRUPTED_CONTENT, WebRequestError.ERROR_UNKNOWN)
+
     /** Dirección de la página de error para este fallo. */
     fun url(uri: String?, e: WebRequestError, private: Boolean): String {
         val host = uri?.let { u -> History.hostOf(u) }.orEmpty()

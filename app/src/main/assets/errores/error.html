@@ -76,13 +76,16 @@
 <script>
 (function () {
   "use strict";
-  var q = new URLSearchParams(location.search);
+  // En una página de error, location es la web que ha fallado (la que sale en la barra) y location.search
+  // viene vacío: los datos están en la dirección del documento, como en las páginas de error de Firefox.
+  var datos = (document.documentURI || "").split("#")[0];
+  var q = new URLSearchParams(datos.indexOf("?") >= 0 ? datos.slice(datos.indexOf("?") + 1) : location.search);
   function pon(id, texto) { var e = document.getElementById(id); e.textContent = texto || ""; return e; }
 
   var tipo = q.get("k") || "red";             // cert | hsts | ssl | https | peligro | red
-  pon("titulo", q.get("t"));
-  pon("mensaje", q.get("m"));
-  pon("servidor", q.get("h"));
+  pon("titulo", q.get("t") || "No se ha podido abrir la página");
+  pon("mensaje", q.get("m") || "Ha habido un problema al cargarla.");
+  pon("servidor", q.get("h") || location.host);
   document.title = q.get("t") || "Brisa";
   if (tipo === "peligro" || tipo === "cert" || tipo === "hsts") document.getElementById("icono").classList.add("peligro");
 

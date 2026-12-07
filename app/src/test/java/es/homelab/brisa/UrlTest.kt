@@ -242,3 +242,13 @@ class ErrorPagesTest {
         assertFalse(Extensions.isAmo("http://addons.mozilla.org/x.xpi"))
     }
 }
+
+class HttpsFallbackTest {
+    private val reset = org.mozilla.geckoview.WebRequestError.ERROR_NET_RESET
+    @Test fun proxmoxPorHttp() = assertEquals("https://10.0.0.2:8006/", ErrorPages.httpsFallback("http://10.0.0.2:8006/", reset))
+    @Test fun nombreLocal() = assertEquals("https://nas.lan/admin", ErrorPages.httpsFallback("http://nas.lan/admin", reset))
+    @Test fun soloRedLocal() = assertEquals(null, ErrorPages.httpsFallback("http://example.com/", reset))
+    @Test fun yaEsHttps() = assertEquals(null, ErrorPages.httpsFallback("https://10.0.0.2:8006/", reset))
+    @Test fun servidorApagado() = assertEquals(null,
+        ErrorPages.httpsFallback("http://10.0.0.2:8006/", org.mozilla.geckoview.WebRequestError.ERROR_CONNECTION_REFUSED))
+}
